@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clinic Triage Board</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#queue-list">Skip to request queue</a>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Local staff workspace</p>
+        <h1>Clinic Triage Board</h1>
+        <p class="intro">Fictional demo requests for administrative routing. Follow clinic policy for urgent symptoms.</p>
+      </div>
+      <div class="header-card" aria-label="Queue summary">
+        <span id="summary-count" class="summary-count">0</span>
+        <span class="summary-label">visible requests</span>
+      </div>
+    </header>
+
+    <main class="board-shell">
+      <section class="filters-panel" aria-labelledby="filters-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Controls</p>
+            <h2 id="filters-title">Find requests</h2>
+          </div>
+          <button id="reset-filters" class="ghost-button" type="button" aria-label="Reset search and filters">Reset</button>
+        </div>
+
+        <label class="field">
+          <span>Search</span>
+          <input id="search-input" type="search" placeholder="Name, reason, note, action" autocomplete="off" aria-describedby="active-filter-label">
+        </label>
+
+        <div class="filter-grid">
+          <label class="field">
+            <span>Reason</span>
+            <select id="reason-filter"></select>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select id="status-filter"></select>
+          </label>
+          <label class="field">
+            <span>Clinician</span>
+            <select id="clinician-filter"></select>
+          </label>
+          <label class="field">
+            <span>Callback</span>
+            <select id="callback-filter"></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="queue-panel" aria-labelledby="queue-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Queue</p>
+            <h2 id="queue-title">Appointment requests</h2>
+          </div>
+          <span id="active-filter-label" class="active-filter-label">All requests</span>
+        </div>
+        <div id="queue-list" class="queue-list" role="list" aria-live="polite"></div>
+      </section>
+
+      <aside class="detail-panel" aria-labelledby="detail-title">
+        <div id="detail-content"></div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
